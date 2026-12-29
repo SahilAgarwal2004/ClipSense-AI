@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipsense"
+version = "0.1.0"
+description = "Transcript-grounded YouTube video summarization and streaming RAG Q&A assistant built with FastAPI, LangChain, FAISS, and Google Gemini."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Sahil Agarwal" }]
+dependencies = [
+    "youtube-transcript-api>=1.2.5,<2.0.0",
+    "langchain>=1.0.0,<2.0.0",
+    "langchain-community>=0.4.0,<1.0.0",
+    "langchain-google-genai>=4.4.3,<5.0.0",
+    "langchain-core>=1.0.0,<2.0.0",
+    "langchain-text-splitters>=1.0.0,<2.0.0",
+    "faiss-cpu>=1.16.0,<2.0.0",
+    "python-dotenv>=1.0.0,<2.0.0",
+    "fastapi>=0.162.0,<1.0.0",
+    "uvicorn>=0.54.0,<1.0.0",
+    "google-genai>=3.1.0,<4.0.0",
+    "httpx>=0.28.1,<1.0.0",
+    "httpx2>=2.16.0,<3.0.0",
+    "pydantic>=2.14.3,<3.0.0",
+    "requests>=2.34.2,<3.0.0",
+    "starlette>=1.10.0,<2.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend", "services", "services.clipsense"]

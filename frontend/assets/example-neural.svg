@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 120" preserveAspectRatio="xMidYMid slice">
+  <rect width="330" height="120" fill="#192540"/>
+  <path d="M25 8L95 16" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 8L95 42" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 8L95 68" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 8L95 94" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 8L95 120" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 34L95 16" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 34L95 42" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 34L95 68" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 34L95 94" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 34L95 120" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 60L95 16" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 60L95 42" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 60L95 68" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 60L95 94" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 60L95 120" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 86L95 16" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 86L95 42" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 86L95 68" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 86L95 94" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 86L95 120" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 112L95 16" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 112L95 42" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 112L95 68" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 112L95 94" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M25 112L95 120" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 16L165 8" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 16L165 34" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 16L165 60" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 16L165 86" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 16L165 112" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 42L165 8" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 42L165 34" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 42L165 60" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 42L165 86" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 42L165 112" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 68L165 8" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 68L165 34" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 68L165 60" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 68L165 86" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 68L165 112" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 94L165 8" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 94L165 34" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 94L165 60" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 94L165 86" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 94L165 112" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 120L165 8" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 120L165 34" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 120L165 60" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 120L165 86" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M95 120L165 112" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 8L235 16" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 8L235 42" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 8L235 68" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 8L235 94" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 8L235 120" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 34L235 16" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 34L235 42" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 34L235 68" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 34L235 94" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 34L235 120" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 60L235 16" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 60L235 42" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 60L235 68" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 60L235 94" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 60L235 120" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 86L235 16" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 86L235 42" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 86L235 68" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 86L235 94" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 86L235 120" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 112L235 16" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 112L235 42" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 112L235 68" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 112L235 94" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M165 112L235 120" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 16L305 8" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 16L305 34" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 16L305 60" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 16L305 86" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 16L305 112" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 42L305 8" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 42L305 34" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 42L305 60" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 42L305 86" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 42L305 112" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 68L305 8" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 68L305 34" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 68L305 60" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 68L305 86" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 68L305 112" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 94L305 8" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 94L305 34" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 94L305 60" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 94L305 86" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 94L305 112" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 120L305 8" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 120L305 34" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 120L305 60" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 120L305 86" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <path d="M235 120L305 112" stroke="#a1c7ff" stroke-width="0.9" opacity="0.3"/>
+  <circle cx="25" cy="8" r="4" fill="#ffe9c7"/>
+  <circle cx="25" cy="34" r="4" fill="#a1c7ff"/>
+  <circle cx="25" cy="60" r="4" fill="#a1c7ff"/>
+  <circle cx="25" cy="86" r="4" fill="#ffe9c7"/>
+  <circle cx="25" cy="112" r="4" fill="#a1c7ff"/>
+  <circle cx="95" cy="16" r="4" fill="#a1c7ff"/>
+  <circle cx="95" cy="42" r="4" fill="#a1c7ff"/>
+  <circle cx="95" cy="68" r="4" fill="#ffe9c7"/>
+  <circle cx="95" cy="94" r="4" fill="#a1c7ff"/>
+  <circle cx="95" cy="120" r="4" fill="#a1c7ff"/>
+  <circle cx="165" cy="8" r="4" fill="#a1c7ff"/>
+  <circle cx="165" cy="34" r="4" fill="#ffe9c7"/>
+  <circle cx="165" cy="60" r="4" fill="#a1c7ff"/>
+  <circle cx="165" cy="86" r="4" fill="#a1c7ff"/>
+  <circle cx="165" cy="112" r="4" fill="#ffe9c7"/>
+  <circle cx="235" cy="16" r="4" fill="#ffe9c7"/>
+  <circle cx="235" cy="42" r="4" fill="#a1c7ff"/>
+  <circle cx="235" cy="68" r="4" fill="#a1c7ff"/>
+  <circle cx="235" cy="94" r="4" fill="#ffe9c7"/>
+  <circle cx="235" cy="120" r="4" fill="#a1c7ff"/>
+  <circle cx="305" cy="8" r="4" fill="#a1c7ff"/>
+  <circle cx="305" cy="34" r="4" fill="#a1c7ff"/>
+  <circle cx="305" cy="60" r="4" fill="#ffe9c7"/>
+  <circle cx="305" cy="86" r="4" fill="#a1c7ff"/>
+  <circle cx="305" cy="112" r="4" fill="#a1c7ff"/>
+</svg>

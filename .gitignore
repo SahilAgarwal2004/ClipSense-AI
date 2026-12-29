@@ -1,0 +1,27 @@
+# Environment secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+
+# Python environments, bytecode, and packaging outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS and editor state
+.DS_Store
+.vscode/
+.idea/

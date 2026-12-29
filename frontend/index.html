@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Get a summary, ask follow-up questions, and find the moments worth revisiting in captioned YouTube videos."
+    />
+    <meta name="theme-color" content="#FAFAF9" />
+    <title>ClipSense – AI Video Intelligence</title>
+    <link rel="icon" type="image/svg+xml" href="/static/assets/favicon.svg" />
+    <link rel="shortcut icon" href="/static/assets/favicon.svg" />
+    <link rel="stylesheet" href="/static/vendor/katex/katex.min.css" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="/" id="brand-home-link" class="brand" aria-label="ClipSense Home">
+          <img
+            src="/static/assets/clipsense-logo.svg"
+            alt="ClipSense"
+            class="brand-logo"
+            width="150"
+            height="30"
+          />
+        </a>
+
+        <div class="nav-actions">
+          <div
+            id="health-indicator"
+            class="status-pill status-pill--checking"
+            role="status"
+            aria-live="polite"
+            aria-label="Connecting to backend service"
+            title="Backend service status"
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="health-text" class="health-label health-label--desktop">Connecting...</span>
+            <span id="health-text-tablet" class="health-label health-label--tablet" aria-hidden="true">Connecting</span>
+            <span id="health-text-mobile" class="health-label health-label--mobile" aria-hidden="true">Checking</span>
+          </div>
+          <div id="export-menu-anchor" class="export-menu-anchor hidden">
+            <button
+              id="export-workspace-btn"
+              type="button"
+              class="btn btn-outline btn-sm export-trigger-btn"
+              aria-label="Export workspace"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="export-popover"
+            >
+              <svg
+                class="export-trigger-icon"
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 12.5h10"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="export-trigger-label">Export</span>
+            </button>
+
+            <div
+              id="export-popover"
+              class="export-popover hidden"
+              role="dialog"
+              aria-label="Export workspace"
+              aria-modal="false"
+            >
+              <div class="export-popover-header">
+                <h2 class="export-popover-title">Export workspace</h2>
+                <button
+                  id="export-close-btn"
+                  type="button"
+                  class="export-close-btn"
+                  aria-label="Close export menu"
+                >
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                    <path
+                      d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="export-popover-body">
+              <div class="export-section">
+                <span id="export-type-label" class="export-section-label">Document</span>
+                <div
+                  id="export-type-group"
+                  class="export-type-list"
+                  role="radiogroup"
+                  aria-labelledby="export-type-label"
+                >
+                  <button
+                    type="button"
+                    role="radio"
+                    class="export-type-option is-selected"
+                    data-export-type="study-notes"
+                    aria-checked="true"
+                  >
+                    <span class="export-type-name">Complete study notes</span>
+                    <span class="export-type-note" data-export-note="study-notes">
+                      Summary, Q&amp;A, and timestamp links
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    class="export-type-option"
+                    data-export-type="summary"
+                    aria-checked="false"
+                  >
+                    <span class="export-type-name">Video summary</span>
+                    <span class="export-type-note" data-export-note="summary">
+                      Overview and key takeaways
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    class="export-type-option"
+                    data-export-type="conversation"
+                    aria-checked="false"
+                  >
+                    <span class="export-type-name">Conversation</span>
+                    <span class="export-type-note" data-export-note="conversation">
+                      Completed Q&amp;A turns and moments
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    class="export-type-option"
+                    data-export-type="transcript"
+                    aria-checked="false"
+                  >
+                    <span class="export-type-name">Timestamped transcript</span>
+                    <span class="export-type-note" data-export-note="transcript">
+                      Full original captions (.txt)
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="export-section">
+                <span id="export-format-label" class="export-section-label">Format</span>
+                <div
+                  id="export-format-group"
+                  class="export-format-segmented"
+                  role="radiogroup"
+                  aria-labelledby="export-format-label"
+                >
+                  <button
+                    type="button"
+                    role="radio"
+                    class="export-format-btn is-selected"
+                    data-export-format="md"
+                    aria-checked="true"
+                  >
+                    Markdown (.md)
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    class="export-format-btn"
+                    data-export-format="txt"
+                    aria-checked="false"
+                  >
+                    Plain text (.txt)
+                  </button>
+                </div>
+              </div>
+              </div>
+
+              <div class="export-popover-footer">
+                <button id="export-download-btn" type="button" class="btn btn-primary btn-sm export-download-btn">
+                  Download .md
+                </button>
+                <div
+                  id="export-feedback"
+                  class="export-feedback hidden"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <button id="new-session-btn" type="button" class="btn btn-outline btn-sm hidden">
+            + New video
+          </button>
+
+          <button id="logout-btn" type="button" class="btn btn-outline btn-sm hidden">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- View 0: Access Gate -->
+      <section id="auth-section" class="home-shell auth-shell" aria-labelledby="auth-title">
+        <h1 id="auth-title" class="hero-title">
+          Unlock <em class="hero-accent">ClipSense.</em>
+        </h1>
+        <p class="hero-subtitle">
+          Enter the server access passphrase to summarize videos and ask grounded questions.
+        </p>
+
+        <div class="input-panel auth-panel" role="region" aria-label="Access authentication">
+          <form id="auth-form" class="search-form auth-form" novalidate>
+            <label for="auth-passphrase-input" class="sr-only">Access passphrase</label>
+            <input
+              id="auth-passphrase-input"
+              name="passphrase"
+              type="password"
+              class="search-input"
+              placeholder="Enter access passphrase"
+              autocomplete="current-password"
+              required
+            />
+            <button id="auth-submit-btn" type="submit" class="btn btn-primary btn-submit">
+              <span class="btn-submit-label">Unlock</span>
+            </button>
+          </form>
+
+          <div id="auth-alert" class="alert alert-error hidden" role="alert" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- View 1: Homepage -->
+      <section id="home-section" class="home-shell hidden" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="hero-title">
+          Turn YouTube videos<br />
+          into <em class="hero-accent">knowledge.</em>
+        </h1>
+        <p class="hero-subtitle">
+          Get a summary, ask follow-up questions, and find the moments worth revisiting in captioned
+          YouTube videos.
+        </p>
+
+        <div class="input-panel" role="region" aria-label="YouTube video input">
+          <form id="video-form" class="search-form" novalidate>
+            <label for="video-url-input" class="sr-only">YouTube link or video ID</label>
+            <input
+              id="video-url-input"
+              name="url"
+              type="text"
+              class="search-input"
+              placeholder="Paste a YouTube link"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <button
+              id="clear-url-btn"
+              type="button"
+              class="icon-clear-btn hidden"
+              aria-label="Clear YouTube link"
+              title="Clear input"
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <path
+                  d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <button id="process-btn" type="submit" class="btn btn-primary btn-analyze">
+              <span class="btn-spinner hidden" id="process-spinner" aria-hidden="true"></span>
+              <span id="process-btn-label">Analyze Video &nbsp;&rarr;</span>
+            </button>
+          </form>
+
+          <p id="input-concierge-note" class="input-concierge-note">
+            Paste a link or 11-character video ID, or explore one of the sample videos below.
+          </p>
+
+          <div id="input-alert" class="alert alert--error hidden" role="alert"></div>
+          <div id="session-notice" class="alert alert--info hidden" role="status"></div>
+
+          <div id="home-usage-bar" class="usage-bar hidden" aria-live="polite">
+            <div class="usage-bar-row">
+              <div class="usage-summary-group">
+                <span id="home-usage-badge" class="usage-mode-label">Free demo</span>
+                <span id="home-usage-text" class="usage-summary-text">Checking usage…</span>
+              </div>
+              <div class="usage-actions-group">
+                <button
+                  id="home-usage-details-btn"
+                  type="button"
+                  class="usage-link-btn"
+                  aria-expanded="false"
+                  aria-controls="home-usage-details"
+                >
+                  Details
+                </button>
+                <button
+                  id="home-byok-btn"
+                  type="button"
+                  class="usage-link-btn usage-link-btn--accent hidden"
+                  aria-haspopup="dialog"
+                  aria-controls="byok-modal"
+                >
+                  Use your own Gemini API key
+                </button>
+              </div>
+            </div>
+            <p id="home-usage-hint" class="usage-hint hidden" role="status" aria-live="polite"></p>
+            <div id="home-usage-details" class="usage-details hidden" role="region" aria-label="Usage allowance details"></div>
+          </div>
+        </div>
+
+        <section class="samples-section" aria-labelledby="samples-heading">
+          <h2 id="samples-heading" class="samples-heading">Explore a sample video</h2>
+          <div class="sample-cards">
+            <button
+              type="button"
+              class="sample-card"
+              data-sample-video="ZihywtixUYo"
+              aria-label="Select example video: The Map of Physics"
+            >
+              <img
+                src="/static/assets/example-physics.svg"
+                alt=""
+                class="sample-art"
+                aria-hidden="true"
+              />
+              <div class="sample-card-body">
+                <div class="sample-card-copy">
+                  <span class="sample-category">Science &amp; Physics</span>
+                  <strong class="sample-title">The Map of Physics</strong>
+                  <span class="sample-meta">Domain of Science &middot; 8:20</span>
+                </div>
+                <span class="sample-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="sample-card"
+              data-sample-video="aircAruvnKk"
+              aria-label="Select example video: But what is a neural network?"
+            >
+              <img
+                src="/static/assets/example-neural.svg"
+                alt=""
+                class="sample-art"
+                aria-hidden="true"
+              />
+              <div class="sample-card-body">
+                <div class="sample-card-copy">
+                  <span class="sample-category">Technology &amp; AI</span>
+                  <strong class="sample-title">But what is a neural network?</strong>
+                  <span class="sample-meta">3Blue1Brown &middot; 18:40</span>
+                </div>
+                <span class="sample-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- View 2: Preparing Video Progress -->
+      <section
+        id="processing-section"
+        class="processing-shell card hidden"
+        aria-label="Preparing your video"
+        aria-busy="false"
+      >
+        <div class="panel-header">
+          <div class="panel-heading-group">
+            <h2 class="panel-title">Preparing your video</h2>
+            <p id="processing-subtitle" class="panel-subtitle">Checking video...</p>
+          </div>
+          <div class="processing-meta-group">
+            <span id="processing-elapsed" class="meta-badge meta-badge--elapsed hidden"></span>
+            <div id="active-video-badge" class="video-chip hidden">
+              <span class="video-chip-label">Video</span>
+              <a
+                id="active-video-link"
+                class="video-chip-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <ol id="stage-list" class="stepper" aria-label="Preparation stages">
+          <li class="stage-item" data-stage="validating_video">
+            <div class="stage-node">
+              <span class="stage-marker" aria-hidden="true">1</span>
+              <span class="stage-connector" aria-hidden="true"></span>
+            </div>
+            <div class="stage-copy">
+              <span class="stage-label">Checking video</span>
+              <span class="stage-state">Pending</span>
+            </div>
+          </li>
+
+          <li class="stage-item" data-stage="extracting_transcript">
+            <div class="stage-node">
+              <span class="stage-marker" aria-hidden="true">2</span>
+              <span class="stage-connector" aria-hidden="true"></span>
+            </div>
+            <div class="stage-copy">
+              <span class="stage-label">Reading transcript</span>
+              <span class="stage-state">Pending</span>
+            </div>
+          </li>
+
+          <li class="stage-item" data-stage="generating_embeddings">
+            <div class="stage-node">
+              <span class="stage-marker" aria-hidden="true">3</span>
+              <span class="stage-connector" aria-hidden="true"></span>
+            </div>
+            <div class="stage-copy">
+              <span class="stage-label">Understanding content</span>
+              <span class="stage-state">Pending</span>
+            </div>
+          </li>
+
+          <li class="stage-item" data-stage="building_index">
+            <div class="stage-node">
+              <span class="stage-marker" aria-hidden="true">4</span>
+              <span class="stage-connector" aria-hidden="true"></span>
+            </div>
+            <div class="stage-copy">
+              <span class="stage-label">Organizing information</span>
+              <span class="stage-state">Pending</span>
+            </div>
+          </li>
+
+          <li class="stage-item" data-stage="preparing_assistant">
+            <div class="stage-node">
+              <span class="stage-marker" aria-hidden="true">5</span>
+            </div>
+            <div class="stage-copy">
+              <span class="stage-label">Getting ready</span>
+              <span class="stage-state">Pending</span>
+            </div>
+          </li>
+        </ol>
+
+        <div
+          id="processing-live-hint"
+          class="processing-live-hint hidden"
+          role="status"
+          aria-live="polite"
+        >
+          <span class="live-hint-dot" aria-hidden="true"></span>
+          <span id="processing-live-hint-text" class="live-hint-text"></span>
+        </div>
+
+        <div id="processing-error" class="alert alert--error hidden" role="alert" tabindex="-1"></div>
+
+        <div id="processing-actions" class="processing-actions hidden">
+          <button id="retry-video-btn" type="button" class="btn btn-primary btn-sm hidden">
+            Retry
+          </button>
+          <button id="processing-sample-btn" type="button" class="btn btn-outline btn-sm hidden">
+            Try example video
+          </button>
+        </div>
+      </section>
+
+      <!-- View 3: Dedicated Two-Panel Video Workspace -->
+      <section
+        id="workspace-section"
+        class="workspace-shell hidden"
+        aria-label="Video summary and question answering workspace"
+      >
+        <div class="workspace-identity">
+          <img
+            id="workspace-thumb"
+            src="/static/assets/video-fallback.svg"
+            alt=""
+            class="workspace-thumb"
+            referrerpolicy="no-referrer"
+            aria-hidden="true"
+          />
+          <div class="workspace-identity-copy">
+            <h1 id="workspace-video-title" class="workspace-video-title">YouTube video</h1>
+            <div class="workspace-video-meta-row">
+              <span id="workspace-video-meta" class="workspace-video-meta"></span>
+              <a
+                id="workspace-video-link"
+                class="workspace-video-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open on YouTube &rarr;
+              </a>
+            </div>
+          </div>
+          <div id="workspace-usage-bar" class="workspace-usage-bar hidden" aria-live="polite">
+            <span id="workspace-usage-text" class="workspace-usage-text"></span>
+            <button
+              id="workspace-byok-btn"
+              type="button"
+              class="usage-link-btn usage-link-btn--accent hidden"
+              aria-haspopup="dialog"
+              aria-controls="byok-modal"
+            >
+              Use your own Gemini API key
+            </button>
+          </div>
+        </div>
+
+        <div id="workspace-tabs" class="workspace-tabs" role="tablist" aria-label="Workspace view">
+          <button
+            id="tab-btn-summary"
+            type="button"
+            role="tab"
+            class="workspace-tab is-active"
+            data-tab="summary"
+            aria-selected="true"
+            aria-controls="summary-subview"
+            tabindex="0"
+          >
+            Summary
+          </button>
+          <button
+            id="tab-btn-transcript"
+            type="button"
+            role="tab"
+            class="workspace-tab"
+            data-tab="transcript"
+            aria-selected="false"
+            aria-controls="transcript-subview"
+            tabindex="-1"
+          >
+            Transcript
+          </button>
+          <button
+            id="tab-btn-chat"
+            type="button"
+            role="tab"
+            class="workspace-tab"
+            data-tab="chat"
+            aria-selected="false"
+            aria-controls="chat-panel"
+            tabindex="-1"
+          >
+            Chat
+          </button>
+        </div>
+
+        <div class="workspace-panels">
+          <article
+            id="summary-panel"
+            class="workspace-panel summary-panel is-tab-active"
+            aria-label="Video summary and transcript"
+            aria-busy="false"
+          >
+            <div class="workspace-panel-header summary-panel-header">
+              <div class="panel-heading-inline">
+                <h2 id="summary-heading" class="panel-heading sr-only">Video summary and transcript</h2>
+                <div
+                  id="left-panel-switcher"
+                  class="left-panel-switcher"
+                  role="tablist"
+                  aria-label="Summary or transcript view"
+                >
+                  <button
+                    id="desktop-tab-summary"
+                    type="button"
+                    role="tab"
+                    class="left-switch-tab is-active"
+                    data-left-tab="summary"
+                    aria-selected="true"
+                    aria-controls="summary-subview"
+                    tabindex="0"
+                  >
+                    Summary
+                  </button>
+                  <button
+                    id="desktop-tab-transcript"
+                    type="button"
+                    role="tab"
+                    class="left-switch-tab"
+                    data-left-tab="transcript"
+                    aria-selected="false"
+                    aria-controls="transcript-subview"
+                    tabindex="-1"
+                  >
+                    Transcript
+                  </button>
+                </div>
+                <span id="summary-coverage-badge" class="meta-badge meta-badge--accent">
+                  Summary
+                </span>
+                <span id="transcript-meta-badge" class="meta-badge meta-badge--neutral hidden"></span>
+              </div>
+              <button
+                id="copy-summary-btn"
+                type="button"
+                class="btn btn-soft btn-xs hidden"
+                aria-label="Copy video summary to clipboard"
+              >
+                <span id="copy-summary-label">Copy summary</span>
+              </button>
+            </div>
+            <div id="summary-subview" class="panel-subview" aria-labelledby="desktop-tab-summary">
+              <p id="summary-coverage-subtitle" class="summary-coverage-note"></p>
+              <div id="summary-body" class="panel-scroll formatted-content summary-body"></div>
+            </div>
+            <div
+              id="transcript-subview"
+              class="panel-subview hidden"
+              aria-labelledby="desktop-tab-transcript"
+            >
+              <div id="transcript-toolbar" class="transcript-toolbar">
+                <div class="transcript-search-field">
+                  <label for="transcript-search-input" class="sr-only">Search transcript</label>
+                  <input
+                    id="transcript-search-input"
+                    type="search"
+                    class="transcript-search-input"
+                    placeholder="Search transcript…"
+                    autocomplete="off"
+                    spellcheck="false"
+                    disabled
+                  />
+                  <span
+                    id="transcript-search-count"
+                    class="transcript-search-count"
+                    aria-live="polite"
+                  ></span>
+                </div>
+                <div class="transcript-search-actions">
+                  <button
+                    id="transcript-prev-btn"
+                    type="button"
+                    class="btn btn-soft btn-xs transcript-nav-btn"
+                    aria-label="Previous transcript match"
+                    title="Previous match (Shift+Enter)"
+                    disabled
+                  >
+                    &uarr;
+                  </button>
+                  <button
+                    id="transcript-next-btn"
+                    type="button"
+                    class="btn btn-soft btn-xs transcript-nav-btn"
+                    aria-label="Next transcript match"
+                    title="Next match (Enter)"
+                    disabled
+                  >
+                    &darr;
+                  </button>
+                  <button
+                    id="transcript-clear-btn"
+                    type="button"
+                    class="btn btn-soft btn-xs transcript-clear-btn hidden"
+                    aria-label="Clear transcript search"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <div
+                id="transcript-search-status"
+                class="transcript-search-status hidden"
+                role="status"
+                aria-live="polite"
+              ></div>
+              <div
+                id="transcript-body"
+                class="panel-scroll transcript-body"
+                tabindex="0"
+                aria-label="Timestamped video transcript"
+              ></div>
+            </div>
+          </article>
+
+          <article
+            id="chat-panel"
+            class="workspace-panel chat-panel"
+            aria-labelledby="chat-heading"
+          >
+            <div class="workspace-panel-header">
+              <h2 id="chat-heading" class="panel-heading">Ask ClipSense</h2>
+              <button
+                id="clear-chat-btn"
+                type="button"
+                class="btn btn-soft btn-xs hidden"
+                aria-label="Clear chat conversation history"
+                disabled
+              >
+                Clear chat
+              </button>
+            </div>
+
+            <div class="chat-messages-shell">
+              <div id="chat-live-status" class="sr-only" aria-live="polite"></div>
+              <div id="chat-messages" class="panel-scroll chat-messages" aria-busy="false">
+                <div id="chat-empty-state" class="chat-empty-state">
+                  <p class="chat-empty-title">Ask anything about this video</p>
+                  <p class="chat-empty-hint">
+                    Choose a suggested prompt below or ask your own question. Answers stay grounded
+                    in the transcript.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div id="jump-to-latest-bar" class="jump-to-latest-bar hidden">
+              <button
+                id="jump-to-latest-btn"
+                type="button"
+                class="btn btn-outline btn-xs jump-to-latest-btn hidden"
+                aria-label="Jump to latest messages"
+              >
+                Jump to latest &darr;
+              </button>
+            </div>
+
+            <div class="chat-compose-footer">
+              <details id="starter-prompts-details" class="starter-prompts-details" open>
+                <summary
+                  id="starter-prompts-summary"
+                  class="starter-prompts-summary"
+                  aria-expanded="true"
+                >
+                  <svg
+                    viewBox="0 0 16 16"
+                    width="12"
+                    height="12"
+                    fill="none"
+                    class="starter-prompts-chevron"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M6 3.5L10.5 8L6 12.5"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>Suggested questions</span>
+                </summary>
+                <div class="starter-prompts" role="group" aria-label="Suggested questions">
+                  <button
+                    type="button"
+                    class="prompt-chip"
+                    data-question="Explain the main concepts covered in this video."
+                  >
+                    Explain the main concepts
+                  </button>
+                  <button
+                    type="button"
+                    class="prompt-chip"
+                    data-question="Give me practical examples mentioned in this video."
+                  >
+                    Practical examples
+                  </button>
+                  <button
+                    type="button"
+                    class="prompt-chip"
+                    data-question="Quiz me with a few questions on this video."
+                  >
+                    Quiz me on this video
+                  </button>
+                  <button
+                    type="button"
+                    class="prompt-chip"
+                    data-question="Explain it in simpler terms."
+                  >
+                    Simpler terms
+                  </button>
+                </div>
+              </details>
+
+              <div id="chat-error" class="alert alert--error hidden" role="alert"></div>
+              <div id="chat-quota-hint" class="usage-hint usage-hint--chat hidden" role="status" aria-live="polite"></div>
+
+              <form id="chat-form" class="chat-composer">
+                <label for="chat-input" class="sr-only">Ask a question about this video</label>
+                <textarea
+                  id="chat-input"
+                  name="question"
+                  rows="1"
+                  class="composer-input"
+                  placeholder="Ask about this video…"
+                  autocomplete="off"
+                  disabled
+                ></textarea>
+                <div class="composer-actions">
+                  <button
+                    id="stop-stream-btn"
+                    type="button"
+                    class="btn btn-outline btn-composer btn-stop hidden"
+                    aria-label="Stop generating answer"
+                    disabled
+                  >
+                    Stop
+                  </button>
+                  <button id="chat-send-btn" type="submit" class="btn btn-primary btn-composer" disabled>
+                    <span class="btn-spinner hidden" id="chat-spinner" aria-hidden="true"></span>
+                    <span id="chat-send-label">Send &uarr;</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="footer">
+      <div class="container footer-inner">
+        <span>ClipSense &middot; Grounded YouTube video Q&amp;A</span>
+      </div>
+    </footer>
+
+    <div
+      id="byok-modal"
+      class="modal-backdrop hidden"
+      role="presentation"
+    >
+      <div
+        id="byok-dialog"
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="byok-dialog-title"
+        aria-describedby="byok-dialog-desc"
+      >
+        <div class="modal-header">
+          <h2 id="byok-dialog-title" class="modal-title">Use your own Gemini API key</h2>
+          <button
+            id="byok-close-btn"
+            type="button"
+            class="export-close-btn"
+            aria-label="Close API key dialog"
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+              <path
+                d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p id="byok-status-line" class="byok-status-line hidden" role="status" aria-live="polite"></p>
+
+          <p id="byok-dialog-desc" class="byok-desc">
+            Continue analyzing videos and asking questions beyond your free session allowance.
+          </p>
+
+          <ul id="byok-notes" class="byok-notes">
+            <li>Your key is held temporarily in server memory for this session.</li>
+            <li>Google API charges may apply depending on your plan.</li>
+            <li>Network limits still apply.</li>
+          </ul>
+
+          <p class="byok-link-row">
+            <a
+              id="byok-get-key-link"
+              class="byok-external-link"
+              href="https://aistudio.google.com/apikey"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get a Gemini API key &nearr;
+            </a>
+          </p>
+
+          <form id="byok-form" class="byok-form" novalidate>
+            <label for="byok-key-input" class="byok-label">Gemini API key</label>
+            <div class="byok-input-row">
+              <input
+                id="byok-key-input"
+                name="api_key"
+                type="password"
+                class="byok-input"
+                placeholder="Paste your Gemini API key"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                data-lpignore="true"
+                required
+              />
+              <button
+                id="byok-toggle-visibility-btn"
+                type="button"
+                class="btn btn-outline btn-sm byok-toggle-btn"
+                aria-label="Show API key"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+
+            <div id="byok-alert" class="alert alert--error hidden" role="alert" aria-live="polite"></div>
+            <div id="byok-feedback" class="alert alert--info hidden" role="status" aria-live="polite"></div>
+            <p id="byok-busy-note" class="byok-busy-note hidden" role="status" aria-live="polite"></p>
+
+            <div class="modal-footer">
+              <button id="byok-remove-btn" type="button" class="btn btn-outline btn-sm byok-remove-btn hidden">
+                Remove API key
+              </button>
+              <div class="modal-footer-right">
+                <button id="byok-cancel-btn" type="button" class="btn btn-outline btn-sm">
+                  Cancel
+                </button>
+                <button id="byok-save-btn" type="submit" class="btn btn-primary btn-sm">
+                  Save API key
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/vendor/katex/katex.min.js" defer></script>
+    <script src="/static/math.js" defer></script>
+    <script src="/static/export.js" defer></script>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
