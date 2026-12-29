@@ -6,6 +6,18 @@ ClipSense is an AI-powered YouTube video understanding and learning assistant th
 
 *(Hosted on Render Free; idle instances may experience cold starts, and all in-memory sessions, BYOK keys, quotas, and indexed videos reset on sleep or restart.)*
 
+![ClipSense landing page showing the URL input, free demo usage indicator, and sample video cards](assets/screenshots/landing.png)
+
+---
+
+## Application Preview
+
+| Analysis Workspace & Summary | Grounded Q&A with Timestamp Citations |
+| --- | --- |
+| ![ClipSense workspace showing completed summary, KaTeX math, summary and transcript tabs, export button, and usage indicator](assets/screenshots/workspace-summary.png) | ![ClipSense workspace showing a completed question and answer with inline math, clickable timestamp citations, and transcript excerpts toggle](assets/screenshots/workspace-chat.png) |
+
+*Workspace previews captured at 1440 × 900 from the local application UI using deterministic transcript-supported fixtures derived from 3Blue1Brown's "But what is a neural network?" (`aircAruvnKk`).*
+
 ---
 
 ## Key Features
