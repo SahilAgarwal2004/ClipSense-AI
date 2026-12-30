@@ -2,7 +2,7 @@
 
 ClipSense is an AI-powered YouTube video understanding and learning assistant that transforms captioned English YouTube videos into structured summaries, searchable transcripts, and streaming multi-turn Q&A with clickable timestamp citations.
 
-**Live Demo:** [https://clipsense-eni6.onrender.com](https://clipsense-eni6.onrender.com)
+**Live Demo:** [https://clipsense.sahilagarwal.co.in](https://clipsense.sahilagarwal.co.in)
 
 *(Hosted on Render Free; idle instances may experience cold starts, and all in-memory sessions, BYOK keys, quotas, and indexed videos reset on sleep or restart.)*
 
